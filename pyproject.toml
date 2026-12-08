@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anime-dl"
+version = "0.1.0"
+description = "Terminal tool that tracks new anime releases from Nyaa's RSS feed and queues the episodes you pick in qBittorrent."
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31",
+    "urllib3>=2.0",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.0",                # XML parser used by BeautifulSoup (Nyaa RSS)
+    "regex>=2023.1",
+    "rich>=13.0",
+    "qbittorrent-api>=2024.1",
+    "python-dotenv>=1.0",
+    "tzdata>=2024.1; sys_platform == 'win32'",   # ZoneInfo needs it on Windows
+]
+
+[project.scripts]
+anime-dl = "anime_dl.main:main"
+
+[tool.setuptools.packages.find]
+include = ["anime_dl*"]
