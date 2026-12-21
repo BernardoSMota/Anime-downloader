@@ -5,9 +5,8 @@ Ela consulta o [AniList](https://anilist.co) para descobrir os nomes de cada ani
 episódios novos no feed RSS do [Nyaa](https://nyaa.si), escolhe a melhor release de cada episódio
 e envia os que você selecionar para o qBittorrent.
 
-<!-- Adicione aqui uma captura de tela ou GIF do menu:
 ![Menu de episódios](docs/menu.png)
--->
+
 
 ## Como funciona
 
