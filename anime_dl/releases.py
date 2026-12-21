@@ -5,27 +5,6 @@ from . import releases_parser, scraper, score
 
 logger = logging.getLogger(__name__)
 
-
-def search(anime):
-    synonyms = anime['synonyms']
-    search_results = []
-
-    with ThreadPoolExecutor(max_workers=min(len(synonyms), 3)) as executor:
-        futures = []
-        session = scraper.get_session()
-
-        for synonym in synonyms:
-            future = executor.submit(scraper.scrap_website, synonym, session)
-            futures.append(future)
-
-        for future in futures:
-            results = future.result()
-            if results:
-                search_results.extend(results)
-
-    return search_results
-
-
 def search_all(animes, max_workers=1, on_done=None):
     """Busca todos os animes reaproveitando uma única sessão.
 
@@ -125,7 +104,6 @@ def pick_best(search_results, eps_watched, anime_id, seen_extras=()):
 
     best_releases = dict(sorted(numbered.items()))
 
-    # sem número: chaves -1, -2, ... em ordem fixa (por título)
     for position, release in enumerate(sorted(extras.values(), key=lambda r: r['original']), start=1):
         release['episode'] = -position
         best_releases[-position] = release

@@ -108,7 +108,3 @@ def scrap_website(anime_name, thread_session=None):
     )
 
     return results
-
-
-if __name__ == '__main__':
-    scrap_website('one piece')

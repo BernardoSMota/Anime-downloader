@@ -112,7 +112,3 @@ def get_anime_info(anime_name):
     names = [name for name in names if regex.fullmatch(LATIN_NAME, name)]
 
     return media['id'], main_name, names
-
-
-if __name__ == '__main__':
-    print(get_anime_info('Bleach TYBW'))

@@ -299,9 +299,3 @@ def extract_crc32(text: str):
         return crc32, text
 
     return None, text
-
-
-
-
-if __name__ == '__main__':
-    ...

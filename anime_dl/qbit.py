@@ -90,7 +90,7 @@ def wait_for_downloads(client, category, timeout=2):
     while not progress == True:
         progress = check_progress(client, category)
         print(progress)
-        sleep(timeout)
+        time.sleep(timeout)
 
 
 def download(magnets, category=None, on_added=None):
@@ -110,7 +110,7 @@ def download(magnets, category=None, on_added=None):
     if on_added:
         on_added()
 
-    sleep(2)
+    time.sleep(2)
 
     wait_for_downloads(client, category)
 
@@ -119,23 +119,3 @@ def download(magnets, category=None, on_added=None):
         close()
 
     return True
-
-
-# EXCLUIR ISSO. SÓ SERVE PARA FAZER FUNÇÕES NOVAS
-from time import sleep
-if __name__ == '__main__':
-    qbit_client = login(config.get_qbit_settings())
-
-    magnet = []
-    
-    add_torrent(qbit_client, magnet, 'test')
-
-
-    while True:
-        torrents = qbit_client.torrents_info(category='test')
-        for torrent in torrents:
-                if torrent.progress < 1:
-                    progress = torrent.progress * 100
-                    print(f'{torrent.name}: {progress:.2f}%')
-
-        sleep(3)

@@ -66,6 +66,13 @@ def main():
         print(error)
         return
 
+    if cache.ensure_watchlist(WATCHLIST_PATH):
+        print(
+            f'Criei {WATCHLIST_PATH}, ainda vazio. Adicione os nomes dos animes '
+            '(veja data/watchlist.example.json) e rode de novo.'
+        )
+        return
+
     total_start = perf_counter()
 
     cache.sync_watchlist(WATCHLIST_PATH, ANIME_CACHE_PATH)
@@ -108,7 +115,3 @@ def main():
         print('Downloads finalizados')
     else:
         print('Cache atualizado (nada foi baixado)')
-
-
-if __name__ == '__main__':
-    main()

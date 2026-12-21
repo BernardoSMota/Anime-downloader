@@ -3,11 +3,9 @@ from rich.console import Console
 from rich.markup import escape
 from rich.table import Table
 
+from .releases import is_numbered
+
 console = Console()
-
-
-def has_number(episode):
-    return episode is not None and episode >= 0
 
 
 def show_menu(available_downloads):
@@ -27,7 +25,7 @@ def show_menu(available_downloads):
             console.print()
             continue
 
-        has_unnumbered = any(not has_number(ep) for ep in episodios)
+        has_unnumbered = any(not is_numbered(ep) for ep in episodios)
 
         console.print(title)
 
@@ -47,7 +45,7 @@ def show_menu(available_downloads):
             releaser = escape(str(ep_info['releaser']))
             quality = escape(str(ep_info['quality'] or '-'))
 
-            if has_number(ep_number):
+            if is_numbered(ep_number):
                 ep_label = str(ep_number)
                 original = ''
             else:

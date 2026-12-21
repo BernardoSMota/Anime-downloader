@@ -6,6 +6,18 @@ from .anilist import get_anime_info
 logger = logging.getLogger(__name__)
 
 
+def ensure_watchlist(watchlist_path):
+    """Cria a pasta e uma watchlist vazia na primeira execução.
+
+    Devolve True se precisou criar (ou seja, não há nada para buscar ainda).
+    """
+    if os.path.exists(watchlist_path):
+        return False
+
+    save_json(watchlist_path, [])
+    return True
+
+
 def sync_watchlist(watchlist_path, final_database_path):
     with open(watchlist_path, "r", encoding="utf-8") as arquivo:
         dados = json.load(arquivo)
@@ -65,6 +77,10 @@ def save_json(file_path, content):
     Se o programa cair no meio da gravação, o arquivo antigo continua intacto.
     """
     tmp_path = f'{file_path}.tmp'
+
+    folder = os.path.dirname(file_path)
+    if folder:
+        os.makedirs(folder, exist_ok=True)
 
     try:
         with open(tmp_path, 'w', encoding='utf-8') as arquivo:
