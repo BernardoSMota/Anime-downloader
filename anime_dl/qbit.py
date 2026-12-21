@@ -69,7 +69,7 @@ def add_torrent(client, magnets, category):
     logger.debug('Magnets adicionados: %s', magnets)
 
 
-def check_progress(client, category:str) -> float | bool:
+def check_progress(client, category:str) -> float:
     torrents = client.torrents_info(category=category)
     progress = 0
 
@@ -80,16 +80,19 @@ def check_progress(client, category:str) -> float | bool:
                     progress += torrent.progress
 
         return progress / len(torrents)
-
-    return True
                     
 
 def wait_for_downloads(client, category, timeout=2):
     progress = None
 
-    while not progress == True:
+    while True:
         progress = check_progress(client, category)
-        print(progress)
+        progress *= 100
+        print(f'Download em {progress:.2f}%')
+
+        if progress == 100:
+            break
+        
         time.sleep(timeout)
 
 
